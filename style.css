@@ -6,37 +6,55 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #f4f4f4;
+  background:
+    linear-gradient(135deg, rgba(26, 54, 93, 0.08), rgba(0, 153, 153, 0.08)),
+    #f4f7fb;
   color: #222;
   line-height: 1.6;
+  padding: 20px;
 }
 
 .cv-container {
   max-width: 950px;
-  margin: 40px auto;
+  margin: auto;
   background: #ffffff;
-  padding: 40px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  border-radius: 12px;
+  padding: 45px;
+  border-radius: 18px;
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.08),
+    0 5px 15px rgba(0, 0, 0, 0.04);
+  border-top: 8px solid #009999;
 }
 
 .hero {
   text-align: center;
-  padding-bottom: 30px;
-  border-bottom: 3px solid #1f3a5f;
-  margin-bottom: 30px;
+  padding-bottom: 35px;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(to right, #1f3a5f, #009999);
+  display: block;
+  margin: 20px auto 0;
+  border-radius: 20px;
 }
 
 .hero h1 {
-  font-size: 42px;
+  font-size: 46px;
   color: #1f3a5f;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
 }
 
 .hero p {
   font-size: 18px;
-  color: #555;
-  margin-bottom: 20px;
+  color: #009999;
+  font-weight: bold;
+  margin-bottom: 22px;
 }
 
 .contact {
@@ -45,29 +63,46 @@ body {
   justify-content: center;
   gap: 12px 25px;
   font-size: 15px;
-  color: #333;
+  color: #444;
+}
+
+.contact span {
+  background: #eef8f8;
+  padding: 8px 14px;
+  border-radius: 20px;
 }
 
 section {
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 
 h2 {
   color: #1f3a5f;
-  font-size: 24px;
-  margin-bottom: 15px;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 6px;
+  font-size: 25px;
+  margin-bottom: 18px;
+  position: relative;
+  padding-left: 14px;
+}
+
+h2::before {
+  content: "";
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(to bottom, #009999, #1f3a5f);
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 20px;
 }
 
 h3 {
-  color: #222;
+  color: #1f3a5f;
   font-size: 20px;
   margin-bottom: 4px;
 }
 
 .company {
-  color: #666;
+  color: #009999;
   font-weight: bold;
   margin-bottom: 10px;
 }
@@ -78,34 +113,50 @@ ul {
 }
 
 li {
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .job {
-  margin-bottom: 26px;
-  padding-left: 18px;
-  border-left: 4px solid #1f3a5f;
+  margin-bottom: 28px;
+  padding: 18px 20px;
+  border-left: 5px solid #009999;
+  background: linear-gradient(to right, #f8ffff, #ffffff);
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.job:hover {
+  transform: translateY(-3px);
 }
 
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .skills span {
-  background: #e9eef5;
-  color: #1f3a5f;
-  padding: 8px 12px;
-  border-radius: 20px;
+  background: linear-gradient(135deg, #1f3a5f, #009999);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 25px;
   font-size: 14px;
   font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 153, 153, 0.2);
+}
+
+p {
+  color: #333;
 }
 
 @media (max-width: 700px) {
+
+  body {
+    padding: 0;
+  }
+
   .cv-container {
-    margin: 0;
-    padding: 25px;
+    padding: 28px;
     border-radius: 0;
   }
 
@@ -115,6 +166,10 @@ li {
 
   .contact {
     flex-direction: column;
-    gap: 6px;
+    align-items: center;
+  }
+
+  .job {
+    padding: 16px;
   }
 }
